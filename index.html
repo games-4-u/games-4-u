@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./favicon.svg" />
+    <title>Sequence</title>
+    <script type="module" crossorigin src="/games-4-u/assets/index-CHO61fgz.js"></script>
+    <link rel="stylesheet" crossorigin href="/games-4-u/assets/index-SxdxgmUt.css">
+  </head>
+  <body>
+    <main class="table">
+      <header class="opponent">
+        <div>
+          <div class="title-row">
+            <details id="game-menu" class="game-menu">
+              <summary aria-label="Game menu" title="Game menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+              </summary>
+              <div class="menu-items"><button id="new-game" type="button">New Game</button><a href="./docs/Sequence-User-Guide.pdf" target="_blank" rel="noopener">User Guide (PDF)</a></div>
+            </details>
+            <h1>Sequence</h1>
+          </div>
+          <p>Two-eyed Jacks wild · One-eyed Jacks remove</p>
+        </div>
+        <div class="player" id="opponent"></div>
+      </header>
+      <section id="board" class="board" aria-label="Sequence board"></section>
+      <section class="human">
+        <div class="hand" id="hand" aria-label="Your hand"></div>
+        <div id="reorder-tools" class="reorder-tools" hidden>
+          <span>Drag cards to reorder, or select a card:</span><button id="move-left" type="button" aria-label="Move selected card left">←</button
+          ><button id="move-right" type="button" aria-label="Move selected card right">→</button>
+        </div>
+        <div class="controls">
+          <div class="player" id="human"></div>
+          <div>
+            <button id="sort">Disable Auto Sort</button><button id="highlight">Disable Highlight Selected Card</button><button id="exchange">Exchange Dead Card</button><button id="pass">Pass</button>
+          </div>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+      <section class="messages">
+        <h2>Game Messages</h2>
+        <p id="latest-move" class="latest-move" role="status" aria-atomic="true"></p>
+        <div id="log" aria-label="Game history"></div>
+      </section>
+    </main>
+    <dialog id="new-game-dialog">
+      <form id="game-settings">
+        <h2>New Game</h2>
+        <label>Your name <input name="humanName" value="Player" maxlength="40" /></label
+        ><label
+          >Your token
+          <select name="humanToken">
+            <option value="token-green.svg">Green</option>
+            <option value="token-blue.svg">Blue</option>
+            <option value="token-red.svg">Red</option>
+          </select></label
+        ><label>Opponent name <input name="aiName" value="Hal" maxlength="40" /></label
+        ><label
+          >Opponent token
+          <select name="aiToken">
+            <option value="token-blue.svg">Blue</option>
+            <option value="token-green.svg">Green</option>
+            <option value="token-red.svg">Red</option>
+          </select></label
+        ><label
+          >Personality preset
+          <select id="personality-preset">
+            <option value="">Custom / current</option>
+            <option value="Hal">Hal — all preferences</option>
+            <option value="Mom">Mom — card counting</option>
+          </select></label
+        >
+        <fieldset>
+          <legend>Opponent personality</legend>
+          <label><input type="checkbox" name="center" checked /> Prefer Center Play</label><label><input type="checkbox" name="block" checked /> Prefer Block Over Remove</label
+          ><label><input type="checkbox" name="offense" checked /> Favor Offensive Play</label><label><input type="checkbox" name="count" checked /> Counts Cards</label>
+          <p class="settings-note">Remembers public discards and its own hand. Never inspects your hand or the undealt cards.</p>
+        </fieldset>
+        <p id="settings-error" role="alert"></p>
+        <div class="dialog-actions"><button id="cancel-game" type="button">Cancel</button><button type="submit">Start Game</button></div>
+      </form>
+    </dialog>
+  </body>
+</html>
